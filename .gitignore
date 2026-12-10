@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+**/data/
+stacks/matrix/element-config.json
+backups/
+*.log
+*.pem
+*.key
+*.dump

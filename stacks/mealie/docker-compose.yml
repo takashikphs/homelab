@@ -1,0 +1,20 @@
+services:
+  mealie:
+    image: ghcr.io/mealie-recipes/mealie:v3.32.0
+    environment:
+      PUID: 1000
+      PGID: 1000
+      TZ: ${TZ:-Etc/UTC}
+      BASE_URL: ${BASE_URL:-http://localhost:8280}
+      ALLOW_SIGNUP: "false"
+      MAX_WORKERS: 1
+      WEB_CONCURRENCY: 1
+    volumes:
+      - ./data/mealie:/app/data
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:${HOST_PORT:-8280}:9000"
+    deploy:
+      resources:
+        limits:
+          memory: 1000M
+    restart: unless-stopped

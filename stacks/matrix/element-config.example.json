@@ -1,0 +1,9 @@
+{
+  "default_server_config": {
+    "m.homeserver": {
+      "base_url": "http://localhost:8380",
+      "server_name": "<MATRIX_SERVER_NAME>"
+    }
+  },
+  "disable_guests": true
+}
