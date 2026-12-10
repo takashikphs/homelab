@@ -46,6 +46,10 @@ docker compose up -d
 
 BookStack works the same way. Matrix needs a one-time setup first: see [stacks/matrix/README.md](stacks/matrix/README.md).
 
+## AI staff
+
+How I use Claude Code agents to look after this server: [docs/ai-staff.md](docs/ai-staff.md).
+
 ## Recovery
 
 See [docs/recovery.md](docs/recovery.md).
