@@ -8,7 +8,7 @@ These files are cleaned copies. Addresses, names and secrets are replaced with p
 
 ```mermaid
 flowchart TB
-    user([Browser or Matrix client])
+    user([Browser])
     subgraph host[Windows 11 mini PC]
         subgraph native[Native Windows services]
             media[Plex]
@@ -16,15 +16,11 @@ flowchart TB
         subgraph docker[Docker Desktop on WSL2]
             mealie[Mealie<br/>SQLite]
             bookstack[BookStack] --> mariadb[(MariaDB)]
-            element[Element Web]
-            synapse[Synapse] --> postgres[(PostgreSQL)]
             other[Other containers<br/>not in this repo]
         end
     end
     user --> mealie
     user --> bookstack
-    user --> element
-    user --> synapse
     user --> media
 ```
 
@@ -34,7 +30,7 @@ flowchart TB
 |---|---|---|
 | [stacks/mealie](stacks/mealie) | Mealie | Recipe manager |
 | [stacks/bookstack](stacks/bookstack) | BookStack, MariaDB | Knowledge base |
-| [stacks/matrix](stacks/matrix) | Synapse, PostgreSQL, Element | Self-hosted chat |
+| [stacks/matrix](stacks/matrix) | Synapse, PostgreSQL, Element | Self-hosted chat, kept for research and reference (not currently running) |
 
 Plex runs as a native Windows service, so there is no container for it here.
 
