@@ -2,6 +2,10 @@
 
 One page for a home server: app shortcuts, device addresses, today's calendar, service health and disk space, in a retro terminal style that works on desktop and phone.
 
+![NetDash with demo data](images/netdash.png)
+
+*Screenshot uses made-up data.*
+
 ## Tech
 - Node.js server with no framework; plain HTML, CSS and JavaScript
 - Installable web app with a compact phone layout
@@ -16,6 +20,32 @@ flowchart LR
   S --> N[NetDash]
   N --> A[Media server, recipes, wiki]
 ```
+
+## Tailscale: private access without open ports
+Tailscale builds an encrypted private network (a "tailnet") between your own devices. Each gets a private address and name that works from home or away, with no router port forwarding.
+
+```mermaid
+flowchart LR
+  subgraph Tailnet["Private tailnet (own devices only)"]
+    P[Phone]
+    T[Tablet]
+    S[Home server]
+  end
+  P -->|HTTPS| S
+  T -->|HTTPS| S
+  V[Public visitors] -->|Cloudflare tunnel| W[Public website only]
+```
+
+| Feature | Used for |
+|---|---|
+| Device names and addresses | Reaching the server by one name anywhere |
+| Serve | HTTPS for the dashboard, and forwarding a few local-only apps |
+| Subnet route (single address) | Reaching services that listen only on the home network address |
+| Key expiry off (server only) | The server does not drop off the network while nobody is home |
+
+Phones and tablets keep key expiry on, so a lost device ages out. Remove it from the account straight away too.
+
+Tailscale is for the owner's devices. The tunnel is for the public.
 
 ## Agenda
 ```mermaid
